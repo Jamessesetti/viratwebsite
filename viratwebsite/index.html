@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Virat Kohli — Profile & Records</title>
+
+  <!-- Rich fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">
+        <span class="logo">VK</span>
+        <span class="brand-text">Virat Kohli</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#records">Records</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <h1 class="headline">
+        Virat Kohli
+        <span class="subhead">— Passion. Precision. Performance.</span>
+      </h1>
+
+      <p class="lead">
+        International cricketer, master batsman and one of the most consistent performers in modern cricket.
+      </p>
+
+      <div class="cta-row">
+        <a class="cta" href="#about">Know More</a>
+        <a class="cta ghost" href="#gallery">Gallery</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABOUT -->
+    <section id="about" class="card reveal">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>Full name:</strong> Virat Kohli</p>
+          <p><strong>Born:</strong> 5 November 1988</p>
+          <p><strong>Nationality:</strong> India</p>
+          <p><strong>Role:</strong> Batsman</p>
+          <p><strong>Batting style:</strong> Right-hand bat</p>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-value" data-target="7600">0</div>
+            <div class="stat-label">ODI Runs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-target="27000">0</div>
+            <div class="stat-label">International Runs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" data-target="70">0</div>
+            <div class="stat-label">International Centuries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section id="career" class="card reveal">
+      <h2 class="section-title">Professional Career</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">2008</div>
+          <div class="desc">
+            <h3>International Debut</h3>
+            <p>Made ODI debut and began climbing ranks.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">2011–2017</div>
+          <div class="desc">
+            <h3>Rise to Prominence</h3>
+            <p>Key innings, awards, and captaincy highlights.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECORDS -->
+    <section id="records" class="card reveal">
+      <h2 class="section-title">Records & Achievements</h2>
+      <ul class="records-list">
+        <li class="record-item">ICC Awards / Player of the Year — Multiple</li>
+        <li class="record-item">Fastest to 8,000 / 9,000 / 10,000 ODI runs</li>
+        <li class="record-item">Multiple centuries and match-winning knocks</li>
+      </ul>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="card reveal">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-1.jpg" alt="Virat 1"><figcaption><h4>Iconic Portrait</h4></figcaption></a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-2.jpg" alt="Virat 2"><figcaption><h4>Match Action</h4></figcaption></a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-3.jpg" alt="Virat 3"><figcaption><h4>Celebration</h4></figcaption></a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-4.jpg" alt="Virat 4"><figcaption><h4>Trophy Lift</h4></figcaption></a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-5.jpg" alt="Virat 5"><figcaption><h4>Practice</h4></figcaption></a>
+        </figure>
+        <figure class="gallery-item">
+          <a href="#"><img src="images/virat-6.jpg" alt="Virat 6"><figcaption><h4>Off the Field</h4></figcaption></a>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Designed with ❤️ — Replace contact/social links as needed.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Stats count-up animation
+    document.querySelectorAll('.stat-value').forEach(el => {
+      const target = +el.dataset.target;
+      let count = 0;
+      const step = Math.ceil(target / 100);
+      const run = () => {
+        count += step;
+        if(count >= target) el.innerText = target.toLocaleString();
+        else { el.innerText = count.toLocaleString(); requestAnimationFrame(run);}
+      };
+      const io = new IntersectionObserver(entries => {entries.forEach(e=>{if(e.isIntersecting){run(); io.disconnect();}})}, {threshold:0.5});
+      io.observe(el);
+    });
+
+    // Reveal animation on scroll
+    document.querySelectorAll('.reveal').forEach(el => {
+      const io = new IntersectionObserver(entries => {entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');}})}, {threshold:0.15});
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
